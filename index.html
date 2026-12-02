@@ -1,57 +1,125 @@
+
 <!DOCTYPE html>
-<html ng-app="myApp">
+<html lang="en">
 <head>
-    <title>Student Registration</title>
-    <script src="node_modules/angular/angular.js"></script>
-    <script src="app.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare Plus - Queue Management</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+<body>
 
-<body ng-controller="myCtrl">
+<header>
+    <h1>HealthCare Plus</h1>
+    <p>Multi-City Hospital Queue Management System</p>
+</header>
 
-    <h2>Student Registration</h2>
+<main class="container">
 
-    <form name="studentForm" ng-submit="submit()" novalidate>
+    <!-- LOGIN -->
+    <section id="login" class="panel">
+        <h2>Patient Login</h2>
+        <input id="username" placeholder="Enter your name">
+        <input id="password" type="password" placeholder="Enter password">
+        <button onclick="login()">Login</button>
+    </section>
 
-        <input type="text" ng-model="student.name"
-               name="name" placeholder="Student Name" required>
-        <br><br>
+    <!-- PATIENT DETAILS -->
+    <section id="patient" class="panel hidden">
+        <h2>Patient Information</h2>
 
-        <input type="email" ng-model="student.email"
-               name="email" placeholder="Email" required>
-        <br><br>
+        <input id="pname" placeholder="Patient Name">
+        <input id="age" type="number" placeholder="Age">
+        <input id="phone" placeholder="10 Digit Phone Number">
+        <input id="address" placeholder="Full Address">
 
-        <select ng-model="student.department" required>
-            <option value="">Select Department</option>
-            <option>CSE</option>
-            <option>ECE</option>
-            <option>EEE</option>
+        <label>Patient City / Location</label>
+        <select id="city" onchange="loadHospitals()">
+            <option value="">Select City</option>
         </select>
-        <br><br>
 
-        <input type="number" ng-model="student.age"
-               name="age" placeholder="Age" min="18" required>
-        <br><br>
+        <label>Select Nearby Hospital</label>
+        <select id="hospital">
+            <option value="">Select Hospital</option>
+        </select>
 
-        <button type="submit" ng-disabled="studentForm.$invalid">
-            Register
-        </button>
+        <label>Select Treatment / Health Problem</label>
+        <select id="department">
+            <option value="">Select Treatment</option>
+            <option value="General Medicine">Fever, Cold, Cough</option>
+            <option value="Orthopaedics">Bone and Joint Problems</option>
+            <option value="Cardiology">Heart Problems</option>
+            <option value="Dermatology">Skin Care</option>
+            <option value="Hair Care">Hair and Scalp Care</option>
+            <option value="Gynaecology">Women's Health and Pregnancy</option>
+            <option value="Gastroenterology">Stomach and Gastric Problems</option>
+            <option value="General Surgery">Surgical Consultation</option>
+            <option value="Paediatrics">Child Healthcare</option>
+        </select>
 
-    </form>
+        <button onclick="findDoctors()">Find Doctors</button>
+    </section>
 
-    <p ng-if="submitted">
-        Registration Successful!
-    </p>
+    <!-- DOCTOR LIST -->
+    <section id="doctors" class="panel hidden">
+        <h2>Available Doctors</h2>
+        <p id="hospitalInfo"></p>
+        <div id="doctorList" class="doctor-grid"></div>
+        <button onclick="showPage('patient')">Back</button>
+    </section>
 
-    <h3>Student Details</h3>
+    <!-- BOOKING -->
+    <section id="booking" class="panel hidden">
+        <h2>Appointment Booking</h2>
+        <div id="selectedDoctor"></div>
 
-    <p>Name: {{ student.name | uppercaseText }}</p>
-    <p>Email: {{ student.email }}</p>
-    <p>Department: {{ student.department }}</p>
-    <p>Age: {{ student.age }}</p>
+        <label>Appointment Date</label>
+        <input type="date" id="date" onchange="loadSlots()">
 
-    <hr>
+        <label>Available 30-Minute Slots</label>
+        <select id="slot">
+            <option value="">Select Time</option>
+        </select>
 
-    <p highlight>Custom Directive Example</p>
+        <button onclick="bookAppointment()">Confirm Booking</button>
+        <button onclick="showPage('doctors')">Back</button>
+    </section>
 
+    <!-- SUCCESS -->
+    <section id="success" class="panel hidden">
+        <h2>Appointment Confirmed!</h2>
+
+        <div class="token-box">
+            <p>Your Token Number</p>
+            <h1 id="tokenNumber"></h1>
+        </div>
+
+        <div id="appointmentDetails"></div>
+
+        <div class="queue-box">
+            <h3>Queue Management</h3>
+            <h2 id="queuePosition"></h2>
+            <p id="queueMessage"></p>
+        </div>
+
+        <button onclick="showAppointments()">My Appointments</button>
+        <button onclick="showPage('patient')">Book Another</button>
+    </section>
+
+    <!-- MY APPOINTMENTS -->
+    <section id="appointments" class="panel hidden">
+        <h2>My Appointments</h2>
+        <div id="appointmentList"></div>
+        <button onclick="showPage('patient')">Back to Home</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>HealthCare Plus | Hospital Queue Management Project</p>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
+
