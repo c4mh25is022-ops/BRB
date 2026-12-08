@@ -777,3 +777,32 @@ function cancelAppointment(token) {
 
 loadCities();
 showPage("login");
+function calculateWaitingTime() {
+
+    let current = Number(
+        document.getElementById("currentToken").value
+    );
+
+    let yours = Number(
+        document.getElementById("yourToken").value
+    );
+
+    let time = Number(
+        document.getElementById("consultTime").value
+    );
+
+    if (current <= 0 || yours <= 0 || time <= 0 ||
+        yours < current) {
+        document.getElementById("result").innerText =
+            "Please enter valid token details.";
+        return;
+    }
+
+    let patientsAhead = yours - current;
+
+    let waitingTime = patientsAhead * time;
+
+    document.getElementById("result").innerText =
+        "Estimated Waiting Time: " +
+        waitingTime + " minutes";
+}
