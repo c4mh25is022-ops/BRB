@@ -121,5 +121,22 @@
 
 <script src="app.js"></script>
 </body>
-</html>
+</html><section id="smartQueue">
+    <h2>Smart Queue Prediction</h2>
+
+    <label>Current Token:</label>
+    <input type="number" id="currentToken" value="10">
+
+    <label>Your Token:</label>
+    <input type="number" id="yourToken" value="15">
+
+    <label>Average Consultation Time:</label>
+    <input type="number" id="consultTime" value="8">
+
+    <button onclick="calculateWaitingTime()">
+        Calculate Waiting Time
+    </button>
+
+    <h3 id="result"></h3>
+</section>
 
