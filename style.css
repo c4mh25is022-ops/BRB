@@ -168,4 +168,25 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+#smartQueue {
+    background: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+#smartQueue input {
+    display: block;
+    padding: 10px;
+    margin: 10px 0;
+    width: 90%;
+}
+
+#smartQueue button {
+    background: #087e8b;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+}
 
